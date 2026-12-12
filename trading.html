@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Systematic trading project — Tianyue (Esther) Qian</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tianyue (Esther) Qian on a team systematic-trading project in Duke's MATH 585 Quantitative Trading: options cost attribution, independent backtest verification, and live paper trading on QuantConnect.">
+<meta name="author" content="Tianyue Qian">
+<link rel="canonical" href="https://esther016.github.io/trading.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Figtree:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}body{margin:0;background:#F1F2EE}
+a{color:#5B4262}a:hover{color:#3B2A40}
+</style>
+</head>
+<body>
+<div style="background: #F1F2EE; color: #1E2022; font-family: 'Figtree', system-ui, sans-serif; font-size: 17px; line-height: 1.6">
+<div style="max-width: 1040px; margin: 0 auto; padding: 0 24px; box-sizing: border-box">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 0">
+<a href="index.html" style="font-family: 'Newsreader', serif; font-style: italic; font-size: 24px; text-decoration: none; color: #1E2022; padding: 6px 0">Esther</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
+<a href="index.html#work" style="text-decoration: none; padding: 10px 0">Work</a>
+<a href="index.html#outside" style="text-decoration: none; padding: 10px 0">Outside work</a>
+<a href="cv.pdf" style="text-decoration: none; padding: 10px 0">CV</a>
+<a href="mailto:tq23@duke.edu" style="text-decoration: none; padding: 10px 0">Contact</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 16px; padding: 40px 0 48px">
+<a href="index.html#work" style="font-size: 15px; padding: 10px 0; align-self: flex-start; text-decoration: none">← All work</a>
+<div style="font-size: 14px; color: #474D49">Course project · Fall 2026 · Duke University</div>
+<h1 style="margin: 0; max-width: 820px; font-family: 'Newsreader', serif; font-weight: 400; font-size: clamp(38px, 5.5vw, 60px); line-height: 1.08; letter-spacing: -0.01em">Where did the premium go?</h1>
+<p style="margin: 0; max-width: 760px; font-size: 19px; color: #3A403C">A four-person systematic trading project for MATH 585 Quantitative Trading, built and tested on QuantConnect in Python.</p>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px 56px; align-items: start; padding-bottom: 88px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5B4262">The idea</h2>
+<p style="margin: 0; color: #2C3230">Option prices tend to imply more volatility than the market later delivers. I built the team's first strategy around that gap: sell an at-the-money SPY iron butterfly, cap the loss with wings 10% away, and hedge the delta every day. Over 16 configurations on 2015–2019 data, the final one made $108,842 across 42 trades with a 2.6% maximum drawdown.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5B4262">Following the money</h2>
+<p style="margin: 0; color: #2C3230">Before tuning any signal, I split every fill into option legs, hedge trades, commissions and spread cost relative to the mid price, and reconciled the total against the account equity to the dollar. When positions were closed after 21 days, spreads and commissions came to about $137K, roughly everything the strategy collected in premium. Holding to expiry cut that cost by about 70%.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5B4262">Making money, losing on Sharpe</h2>
+<p style="margin: 0; color: #2C3230">The final configuration was profitable and still had a Sharpe ratio of −1.38, because its annual return of about 0.2% sat below the risk-free rate. Risk was under control; the capital was simply not working hard enough. That diagnosis is why the team moved to a different design.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5B4262">What the team shipped</h2>
+<p style="margin: 0; color: #2C3230">The final strategy, led by a teammate, is a fractional-Kelly portfolio of eight ETFs: expected returns from a prior plus a trend score, a shrunk covariance matrix, and several layers of drawdown and volatility control, with idle cash in T-bills. It kept the maximum drawdown under 8% in every test window, but it beat its Sharpe target in only one of the four out-of-sample windows.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5B4262">Checking our own numbers</h2>
+<p style="margin: 0; color: #2C3230">I uploaded the frozen code unchanged to a separate project and ran each of the seven evaluation windows once. The in-sample run matched the team's reference exactly. Estimated Sharpe ratios in our working sheet were higher than the official ones in five of six comparable windows, and two windows that looked like passes turned out to be fails. The report used the official numbers.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: #5B4262">One week live</h2>
+<p style="margin: 0; color: #2C3230">I deployed the portfolio to paper trading on a class live node. Before it started I noticed that the default storage key for its risk state was already in use by another deployment in the shared course workspace, so I gave ours its own key. It then ran seven trading days without a restart and ended down 0.70%.</p>
+</div>
+<p style="margin: 0; font-size: 16px; color: #2C3230">Code and a longer write-up of my part are on <a href="https://github.com/Esther016/math585-systematic-trading">GitHub</a>.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 36px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FBFBF9; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.45">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="color: #474D49">premium collected</div>
+<div style="display: flex; height: 22px"><div style="width: 86.7%; background: #6E8B74; border-radius: 3px 0 0 3px"></div><div style="width: 13.3%; background: repeating-linear-gradient(45deg, #B9C7BC 0 4px, #E3E8DF 4px 8px); border-radius: 0 3px 3px 0"></div></div>
+<div style="color: #474D49">~$130–150K</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="color: #474D49">costs, closing at 21 days</div>
+<div style="display: flex; height: 22px"><div style="width: 73.3%; background: #5B4262; border-radius: 3px 0 0 3px"></div><div style="width: 18%; background: #A8641A; border-radius: 0 3px 3px 0"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 16px; color: #474D49"><span><span style="display: inline-block; width: 10px; height: 10px; background: #5B4262; border-radius: 2px"></span> spread ~$110K</span><span><span style="display: inline-block; width: 10px; height: 10px; background: #A8641A; border-radius: 2px"></span> commissions ~$27K</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="color: #474D49">costs, holding to expiry</div>
+<div style="display: flex; height: 22px"><div style="width: 27.3%; background: #8F7A96; border-radius: 3px"></div></div>
+<div style="color: #474D49">~$41K</div>
+</div>
+</div>
+<div style="font-size: 14px; color: #474D49">Fig. 1 — Execution costs against premium, options strategy, 2015–2019. Bar lengths to scale; the hatched end shows the premium range.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FBFBF9; border-radius: 6px; padding: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.45; overflow-x: auto">
+<div style="display: grid; grid-template-columns: minmax(84px, 1.2fr) repeat(3, minmax(64px, 1fr)); gap: 8px 12px; align-items: center">
+<div style="color: #474D49">window</div><div style="color: #474D49">estimated</div><div style="color: #474D49">official</div><div style="color: #474D49">target</div>
+<div style="border-top: 1px solid #C6CBC2; grid-column: 1 / -1"></div>
+<div>in-sample</div><div>1.199</div><div style="color: #A8641A; font-weight: 500">0.824</div><div>1.0</div>
+<div>OOS C</div><div>0.640</div><div style="color: #A8641A; font-weight: 500">0.376</div><div>0.6</div>
+</div>
+</div>
+<div style="font-size: 14px; color: #474D49">Fig. 2 — The two windows whose Sharpe ratio fell below target once the official backtest replaced the estimate.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FBFBF9; border-radius: 6px; padding: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.45">
+<div style="border: 1px solid #1E2022; background: #FFFFFF; border-radius: 4px; padding: 9px 12px">prior + trend</div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="color: #474D49">→</div><div style="border: 1px solid #1E2022; background: #FFFFFF; border-radius: 4px; padding: 9px 12px">shrunk covariance</div></div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="color: #474D49">→</div><div style="border: 2px solid #5B4262; background: #E6E1E8; border-radius: 4px; padding: 8px 12px">15% Kelly</div></div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="color: #474D49">→</div><div style="border: 1px solid #1E2022; background: #FFFFFF; border-radius: 4px; padding: 9px 12px">risk controls</div></div>
+<div style="display: flex; align-items: center; gap: 12px"><div style="color: #474D49">→</div><div style="border: 1px solid #1E2022; background: #FFFFFF; border-radius: 4px; padding: 9px 12px">8 ETFs + T-bills</div></div>
+</div>
+<div style="font-size: 14px; color: #474D49">Fig. 3 — How the team's final portfolio sets its weights. (schematic)</div>
+</div>
+</div>
+</section>
+
+<footer id="contact" style="padding: 48px 0 72px; border-top: 1px solid #C6CBC2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 24px">
+<p style="margin: 0; font-family: 'Newsreader', serif; font-size: 30px; line-height: 1.2">Say hello — <a href="mailto:tq23@duke.edu">tq23@duke.edu</a></p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="https://github.com/Esther016" style="padding: 10px 0">GitHub</a>
+<a href="https://www.linkedin.com/in/tianyue-qian/" style="padding: 10px 0">LinkedIn</a>
+<a href="cv.pdf" style="padding: 10px 0">CV</a>
+</div>
+</footer>
+</div>
+</div>
+</body>
+</html>
