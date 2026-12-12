@@ -151,10 +151,21 @@ a{color:#5B4262}a:hover{color:#3B2A40}
 
 <section id="outside" style="display: flex; flex-direction: column; gap: 24px; padding-bottom: 88px">
 <h2 style="margin: 0 0 4px; font-family: 'Newsreader', serif; font-weight: 400; font-size: 36px">Outside work</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px">
-<div style="aspect-ratio: 4 / 3; background: #E6E1E8; border-radius: 6px; padding: 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 24px">
+<figure style="margin: 0; position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #2C3230">
+<img src="images/organ.jpg" alt="Esther playing a four-manual pipe organ" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<figcaption style="position: absolute; inset: auto 0 0 0; padding: 40px 20px 16px; background: linear-gradient(to top, rgba(20,22,24,0.72), rgba(20,22,24,0)); color: #FBFBF9">
 <div style="font-family: 'Newsreader', serif; font-style: italic; font-size: 32px; line-height: 1.1">Organ</div>
-</div>
+<div style="font-size: 14px; opacity: 0.9">Learning at Duke</div>
+</figcaption>
+</figure>
+<figure style="margin: 0; position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #2C3230">
+<video class="loop" src="images/film-windows.mp4" poster="images/film-windows.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Black-and-white 16mm footage of light through stained-glass windows" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<figcaption style="position: absolute; inset: auto 0 0 0; padding: 40px 20px 16px; background: linear-gradient(to top, rgba(20,22,24,0.72), rgba(20,22,24,0)); color: #FBFBF9">
+<div style="font-family: 'Newsreader', serif; font-style: italic; font-size: 32px; line-height: 1.1">Film</div>
+<div style="font-size: 14px; opacity: 0.9">Shot on 16mm</div>
+</figcaption>
+</figure>
 <div style="aspect-ratio: 4 / 3; background: #E3E8DF; border-radius: 6px; padding: 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end">
 <div style="font-family: 'Newsreader', serif; font-style: italic; font-size: 32px; line-height: 1.1">Volleyball</div>
 </div>
@@ -174,5 +185,6 @@ a{color:#5B4262}a:hover{color:#3B2A40}
 </footer>
 </div>
 </div>
+<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video.loop").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });</script>
 </body>
 </html>
